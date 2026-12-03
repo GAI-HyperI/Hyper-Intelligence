@@ -63,7 +63,14 @@ python3 scripts/build_ai_for_science.py /path/to/2026_xxxx.tar.gz
 
 `https://hyper-intelligence.org/ai-for-science/`（不带年份）由 [docs/ai-for-science/index.html](docs/ai-for-science/index.html) 跳转到 `2026/`。这个文件是手写的，不由脚本生成；以后换届时把里面的 `2026` 改成新的年份即可。
 
-每次运行都会让 `docs/ai-for-science/2026` 与源码保持一致（只改写有变化的文件，并删除源码里已不存在的文件），所以不要直接改这个目录里的文件：改 PHP 源码、重新打包、再运行脚本。脚本只支持站点目前用到的 PHP 写法（`include`、字符串变量、`if/else/endif`、`htmlspecialchars` 输出），遇到其他写法会报错停止，而不是生成错误的页面。
+每次运行都会让 `docs/ai-for-science/2026` 与源码保持一致（只改写有变化的文件，并删除源码里已不存在的文件），所以不要直接改这个目录里的文件：改 PHP 源码、重新打包、再运行脚本。脚本自带一个小型 PHP 解释器，只支持站点目前用到的 PHP 写法：`include`、变量和数组、`if` / `foreach` / `while`、自定义函数，以及委员会名单页面用来读取 `committee/data/*.csv` 并排序的那几个内置函数（脚本里以 `fn_` 开头的方法）。遇到其他写法会报错停止，而不是生成错误的页面；这时需要先在脚本里补上对应的支持。
+
+几点说明：
+
+- 委员会名单（`*/committee/tpc.php`）在转换时就从 CSV 生成好了，所以更新名单要改 CSV、重新打包、再运行脚本。
+- 只做跳转的 PHP 页面（`header('Location: ...')`）会生成一个静态跳转页。
+- 带 `<base href>` 的页面会保留这个标签，并改成相对路径。
+- 验证转换结果的办法：加上 `--raw-dir DIR` 输出改写链接之前的页面，和原站同一地址返回的内容逐字节对比。
 
 ## 后续维护建议
 

@@ -33,6 +33,52 @@
     @media (max-width: 767px) {
       .accepted-list-table { min-width: 700px; }
     }
+  
+    /* Centered paper-list layout (sidebar intentionally omitted) */
+    .accepted-page-shell { width: 100%; max-width: 1510px; margin: 0 auto; }
+    .accepted-page-head { max-width: 1020px; margin: 0 auto 2.25rem; text-align: center; }
+    .accepted-page-head h2 { font-weight: 650; letter-spacing: -.025em; }
+    .accepted-search-toolbar { max-width: 1160px; margin: 0 auto 1rem; }
+    .accepted-search-toolbar .form-label { font-weight: 650; }
+    .accepted-search-toolbar input, .accepted-search-toolbar select { min-height: 44px; }
+    .accepted-status-note { max-width: 1160px; margin: 0 auto 2rem; color: #52606d; font-size: .9rem; }
+    .accepted-list-nav { margin-bottom: 2.3rem; text-align: center; }
+    .accepted-list-nav .accepted-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
+    .accepted-list-nav .accepted-links a { border: 1px solid #d8e1ec; border-radius: 999px; background: #f7f9fc; padding: .32rem .85rem; color: #0759b4; text-decoration: none; }
+    .accepted-list-nav .accepted-links a:hover { background: #e8f2ff; border-color: #8fbdf5; }
+    .accepted-list-section { margin-bottom: 2.65rem; scroll-margin-top: 95px; }
+    .accepted-list-section > h3 { text-align: center; margin-bottom: .85rem !important; }
+    .accepted-list-section > h3 small { display: inline-block; }
+    .accepted-list-table { width: 100%; min-width: 1120px; table-layout: fixed; font-size: .88rem; }
+    .accepted-list-table th { background: #eaf0f7 !important; color: #22364f; font-weight: 700; vertical-align: middle; }
+    .accepted-list-table td, .accepted-list-table th { padding: .72rem .6rem; vertical-align: top; overflow-wrap: anywhere; word-break: normal; }
+    .accepted-list-table .id-col { width: 13%; white-space: nowrap; }
+    .accepted-list-table .title-col { width: 34%; }
+    .accepted-list-table .author-col { width: 24%; }
+    .accepted-list-table .type-col { width: 11%; }
+    .accepted-list-table .reg-col, .accepted-list-table .pay-col { width: 9%; text-align: center; }
+    .accepted-list-table .paper-id { white-space: nowrap; font-weight: 650; }
+    .accepted-list-table .paper-title { font-weight: 600; }
+    .accepted-list-table .status-value { text-align: center; vertical-align: middle; }
+    .accepted-list-table tr[hidden], .accepted-list-section[hidden] { display: none !important; }
+    .status-pill { display: inline-block; border-radius: 999px; padding: .25rem .45rem; font-size: .76rem; font-weight: 650; line-height: 1.45; white-space: nowrap; }
+    .status-pill.is-confirmed { color: #146c43; background: #e7f5ee; }
+
+    .status-empty { color: #7b8794; font-weight: 600; }
+    .accepted-registration-link { text-align: center; margin: 2.3rem 0 0; }
+    @media(max-width: 768px) {
+       .accepted-page-shell { padding-inline: 0; }
+       .accepted-list-table { min-width: 1050px; }
+       .accepted-page-head h2 { font-size: 1.7rem; }
+       .accepted-list-section > h3 small { display: block; margin-top: .35rem; }
+    }
+  
+    /* Preserve paper-level strike-through marks from the source registration workbook. */
+    .accepted-list-table tr.paper-struck td:nth-child(-n+4) {
+      text-decoration: line-through;
+      color: #777;
+    }
+
   </style>
 </head>
 <body>
@@ -122,35 +168,35 @@
               </ul>
             </li>
             
-            <!--<li class="nav-item dropdown">-->
-            <!--  <a-->
-            <!--    class="nav-link active"-->
-            <!--    aria-current="page"-->
-            <!--    href="../keynotes.html"-->
-            <!--  >-->
-            <!--    Keynotes-->
-            <!--  </a>-->
-            <!--</li>-->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="../keynotes.html"
+              >
+                Keynotes
+              </a>
+            </li>
             
-            <!--<li class="nav-item dropdown">-->
-            <!--  <a-->
-            <!--    class="nav-link dropdown-toggle text-white"-->
-            <!--    href="#"-->
-            <!--    role="button"-->
-            <!--    data-bs-toggle="dropdown"-->
-            <!--    aria-expanded="false"-->
-            <!--  >-->
-            <!--    Committees-->
-            <!--  </a>-->
-            <!--  <ul class="dropdown-menu dropdown-menu-black">-->
-            <!--    <li>-->
-            <!--      <a class="dropdown-item" href="../ispa/committee/ocee.html">Organizing Committee</a>-->
-            <!--    </li>-->
-            <!--    <li>-->
-            <!--      <a class="dropdown-item" href="../ispa/committee/tpc.html">Technical Program Committee</a>-->
-            <!--    </li>-->
-            <!--  </ul>-->
-            <!--</li>-->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-white"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Committees
+              </a>
+              <ul class="dropdown-menu dropdown-menu-black">
+                <!--<li>-->
+                <!--  <a class="dropdown-item" href="../bdcloud/committee/ocee.php">Organizing Committee</a>-->
+                <!--</li>-->
+                <li>
+                  <a class="dropdown-item" href="committee/tpc.html">Technical Program Committee</a>
+                </li>
+              </ul>
+            </li>
             
             <li class="nav-item dropdown">
               <a
@@ -233,15 +279,17 @@
               </ul>
             </li>
             
-            <!--<li class="nav-item dropdown">-->
-            <!--  <a-->
-            <!--    class="nav-link active"-->
-            <!--    aria-current="page"-->
-            <!--href="../2026%20IEEE%20Cybermatics%20Congress%20at%20Program.pdf"-->
-            <!--  >-->
-            <!--    Program-->
-            <!--  </a>-->
-            <!--</li>-->
+                <!-- Program -->
+            <li class="nav-item">
+              <a
+                class="nav-link text-white"
+                href="../program.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Program
+              </a>
+            </li>
             
             <li class="nav-item dropdown">
               <a
@@ -302,279 +350,183 @@
     </div>
   </section>
 
-  <section class="page-section container-fluid px-5 py-5 mt-2 d-flex flex-column gap-4">
-    <div class="row g-5">
-      
-    <div class="col-sm-4 d-flex flex-column gap-4" id="sidebar-template">
-    <div class="flex-column">
-      <div class="card bg-light-subtle">
-        <div class="card-body d-flex flex-column justify-content-between align-items-center">
-          <h4 class="fs-5 fw-bold">Important Dates</h4>
-          <hr class="w-100" />
-          <h5 class="fs-6 fw-bold text-center">Workshop Proposal Due</h5>
-          <h6 class="">15 August 2026</h6>
-          
-          <hr class="w-100" />
-          <h5 class="fs-6 fw-bold text-center">Regular Paper Due</h5>
-          <s><h6 class="">30 September 2026 (AoE time)</h6></s>
-          <h6 class="">15 October 2026 (AoE time)</h6>
-          
-          <hr class="w-100" />
-          <h5 class="fs-6 fw-bold text-center">Author Notification Due</h5>
-          <s><h6 class="">30 October 2026</h6></s>
-          <h6 class="">10 November 2026</h6>
-          
-          <hr class="w-100" />
-          <h5 class="fs-6 fw-bold text-center">Paper Registration Due</h5>
-          <h6 class="">30 November 2026</h6>
-          
-          <hr class="w-100" />
-          <h5 class="fs-6 fw-bold text-center">Camera-ready Submission Due</h5>
-          <h6 class="">30 November 2026</h6>
-          
-          <hr class="w-100" />
-          <h5 class="fs-6 fw-bold text-center">Conference Dates</h5>
-          <h6 class="">27 December 2026 – 02 January 2027</h6>
+    <section class="page-section container-fluid px-3 px-lg-4 py-5 mt-2">
+    <div class="accepted-page-shell">
+      <header class="accepted-page-head">
+        <h2 class="fs-2 mb-3">SpaCCS 2026 Accepted Paper List</h2>
+        <p class="fs-5 mb-2">The following list contains accepted papers for SpaCCS 2026. Please use your Paper ID when completing conference registration.</p>
+
+
+      </header>
+
+      <div class="accepted-search-toolbar">
+        <div class="row g-3 align-items-end">
+          <div class="col-lg-6">
+            <label class="form-label fs-5" for="accepted-paper-search">Find your paper</label>
+            <input type="search" id="accepted-paper-search" class="form-control"
+                   placeholder="Paper ID, title, author, or session" autocomplete="off" aria-label="Search accepted papers" />
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="accepted-registration-filter">Registration</label>
+            <select id="accepted-registration-filter" class="form-select" aria-label="Filter by registration status">
+              <option value="all">All statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="unrecorded">Not recorded</option>
+            </select>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <label class="form-label" for="accepted-payment-filter">Payment</label>
+            <select id="accepted-payment-filter" class="form-select" aria-label="Filter by payment status">
+              <option value="all">All statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="unrecorded">Not recorded</option>
+            </select>
+          </div>
         </div>
+
       </div>
+      <p class="accepted-status-note">Status legend: <span class="status-pill is-confirmed">&#10003; Confirmed</span> = marked as confirmed in the registration statistics; <span class="status-empty">&mdash;</span> = no confirmation recorded. Statuses reflect the provided records and are not updated automatically.</p>
 
-      <div class="card bg-light-subtle">
-        <div class="card-body d-flex flex-column">
-          <h4 class="fs-5 fw-bold">Organizing Committee</h4>
-          
-          <hr class="w-100" />
-          <div class="d-flex gap-1 flex-column">
-            <h5 class="fs-6 fw-bold">General Chairs</h5>
-            <div class="d-flex flex-column">
-              <h5 class="fs-6">Xiaofeng Chen, Xidian University, China</h5>
-              <!--<h5 class="fs-6">Zhen Liu, Nagasaki Institute of Applied Science, Japan</h5>-->
-              <!--<h5 class="fs-6">Moncef Gabbouj, Tampere University, Finland</h5>-->
-            </div>
-          </div>
-          
-          <hr class="w-100" />
-          <div class="d-flex gap-1 flex-column">
-            <h5 class="fs-6 fw-bold">Program Chairs</h5>
-            <div class="d-flex flex-column">
-              <h5 class="fs-6">Kaitai Liang, University of Turku, Finland</h5>
-              <h5 class="fs-6">Wei Wang, Huazhong University of Science and Technology, China</h5>
-              <h5 class="fs-6">Meng Li, Hefei University of Technology, China</h5>
-
-            </div>
-          </div>
-          
-          <hr class="w-100" />
-          <div class="d-flex gap-1 flex-column">
-            <h5 class="fs-6 fw-bold">Program Vice-Chairs</h5>
-            <div class="d-flex flex-column">
-              <h5 class="fs-6">Tingting Rao, Shanghai Lixin University of Accounting and Finance, China</h5>
-
-            </div>
-          </div>
-          
-          <hr class="w-100" />
-          <div class="d-flex gap-1 flex-column">
-            <h5 class="fs-6 fw-bold">Local Chair</h5>
-            <div class="d-flex flex-column">
-
-            </div>
-          </div>
-          
-          <!--<hr class="w-100" />-->
-          <!--<div class="d-flex gap-1 flex-column">-->
-          <!--  <h5 class="fs-6 fw-bold">Workshop Chairs</h5>-->
-          <!--  <div class="d-flex flex-column">-->
-          <!--    <h5 class="fs-6">Shaojun Zou, Hainan University, China</h5>-->
-          <!--    <h5 class="fs-6">Zhou Zhou, Changsha University, China</h5>-->
-          <!--  </div>-->
-          <!--</div>-->
-          
-          <!--<hr class="w-100" />-->
-          <!--<div class="d-flex gap-1 flex-column">-->
-          <!--  <h5 class="fs-6 fw-bold">Publicity Chairs</h5>-->
-          <!--  <div class="d-flex flex-column">-->
-              <!--<h5 class="fs-6">Yangbo Jiang, Zhejiang University of Finance & Economics, China</h5>-->
-          <!--  </div>-->
-          <!--</div>-->
-          <hr class="w-100" />
-          <div class="d-flex gap-1 flex-column w-100">
-            <h5 class="fs-6 fw-bold">Publication Chairs</h5>
-            <div class="d-flex flex-column">
-              <h5 class="fs-6">Mengling Huang, Huazhong University of Science and Technology, China</h5>
-            </div>
-          </div>
-          
-          <!--<hr class="w-100" />-->
-          <!--<div class="d-flex gap-1 flex-column w-100">-->
-          <!--  <h5 class="fs-6 fw-bold">Registration Chair</h5>-->
-          <!--  <div class="d-flex flex-column">-->
-
-          <!--  </div>-->
-          <!--</div>-->
-          
-          <hr class="w-100" />
-          <div class="d-flex gap-1 flex-column w-100">
-            <h5 class="fs-6 fw-bold">Web Chairs</h5>
-            <div class="d-flex flex-column">
-              <h5 class="fs-6">Ren Li, Hainan University, China</h5>
-              <h5 class="fs-6">Yongqin Zhang, Hainan University, China</h5>
-            </div>
-          </div>
-         
-          <hr class="w-100" />
-          <div class="d-flex gap-1 flex-column w-100">
-            <h5 class="fs-6 fw-bold"> Steering Committee</h5>
-            <div class="d-flex flex-column">
-              <h5 class="fs-6">Minyi Guo, ShanghaiJiao Tong University, China</h5>
-              <h5 class="fs-6">Laurence T. Yang, Zhengzhou University, China</h5>
-            </div>
-          </div>
-          
-        </div>
-      </div>
-    </div>
-  </div>
-      <div class="col-sm-8 d-flex flex-column gap-4" style="text-align:justify;">
-        <div>
-          <h2 class="fs-2 mb-3">SpaCCS 2026 Accepted Paper List</h2>
-          <p class="fs-5 mb-2">
-            The following list contains accepted papers for SpaCCS 2026.
-            Please use the paper ID shown here when completing the conference registration.
-          </p>
-
-        </div>
-
-        <div>
-          <label class="form-label fw-semibold fs-5" for="accepted-paper-search">
-            Find your paper
-          </label>
-          <input type="search" id="accepted-paper-search" class="form-control"
-                 placeholder="Search by paper ID, title, author, or session"
-                 aria-label="Search accepted papers" autocomplete="off" />
-        </div>
-
-        <div class="accepted-list-nav">
-          <p class="fs-5 fw-bold mb-2">Jump to conference:</p>
-          <ul class="mb-0">
-            <li><a href="#spaccs-main">SpaCCS 2026</a></li>
-          </ul>
-        </div>
-
-        <section class="accepted-list-section" id="spaccs-main" data-group-name="SpaCCS 2026">
-          <h3 class="fs-3 mb-2">SpaCCS 2026
+      <section class="accepted-list-section" id="spaccs-main" data-group-name="SpaCCS 2026">
+        <h3 class="fs-3 mb-2">SpaCCS 2026
             <small class="fs-6 fw-normal text-secondary">(Main Conference)</small>
-          </h3>
-          <div class="table-responsive">
-            <table class="table table-bordered table-striped accepted-list-table mb-0">
-              <thead>
-                <tr>
-                  <th scope="col" class="id-col">Paper ID</th>
-                  <th scope="col" class="title-col">Paper Title</th>
-                  <th scope="col" class="author-col">Authors</th>
-                  <th scope="col" class="type-col">Type</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571352994</td>
-                  <td class="paper-title">CRISP-WSN: Conformally-Calibrated, Byzantine-Robust Federated Spiking Neural Networks for Adversary-Aware Intrusion Prevention in Wireless Sensor Networks</td>
-                  <td>Muhammad Zulkifl Hasan; Zurina Mohd Hanapi; Zuriati Ahmad Zukarnain; Fahrul Hakim Huyop; Muhammad Daniel Hafiz Abdullah</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571355665</td>
-                  <td class="paper-title">CypHER: Dual-Gate Runtime Protection for PLC Controllers Under Compromised-Host Assumptions</td>
-                  <td>Sheng Xu; Xiaoxin Wu; Xiaoyu Mi</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571356790</td>
-                  <td class="paper-title">RAVEN-IDS: Robust Network Intrusion Detection Under Zero-Day Attacks, Distribution Shift, and Adversarial Evasion</td>
-                  <td>Sowgoto Raha Sunny</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571359221</td>
-                  <td class="paper-title">Do Encrypted-Traffic Classifiers Identify AI Assistants or Memorise Their Destinations?</td>
-                  <td>Abderrazak Bachir Bouiadjra</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571359235</td>
-                  <td class="paper-title">Rethinking AI-Use Monitoring: Measuring Detection and Privacy Across Four Vantage Points</td>
-                  <td>Abderrazak Bachir Bouiadjra</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571359433</td>
-                  <td class="paper-title">MSDP: Multi-Scale Dynamics Profiling for Sample-Level Backdoor Defense in EEG BCIs</td>
-                  <td>Hanpeng Chen</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571359549</td>
-                  <td class="paper-title">Digital Twin-Gated Post-Quantum Decryption for Capture-Resilient UAVs</td>
-                  <td>Peer Azmat Shah; Mohsin Iftikhar; Hassan Osman Ali, haseey</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571359975</td>
-                  <td class="paper-title">Frequency-Aware Confidence-Guided Vision Transformer for Source Camera Identification</td>
-                  <td>Vishwas Rathi; Rahul Rawat; Kapil Rana</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571360059</td>
-                  <td class="paper-title">APRoT: A RISC-V Hardware Root of Trust Based on Analog PUF for Industrial IoT Sensors</td>
-                  <td>Mengxin Wang; Qianhuo Wu; Xiaoxin Wu; Xu Tang; XinYue Chen; Changwei Wang; Xiaoyu Mi</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571361169</td>
-                  <td class="paper-title">Context-Aware Policy-as-Code: Risk-Proportional Enforcement for Cloud Infrastructure Governance</td>
-                  <td>Manvitha Potluri</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571361271</td>
-                  <td class="paper-title">Detection and Mitigation of IoT Spoofing Using AI Agents and Blockchain</td>
-                  <td>Stephen Yau; Mohit Bharat Badiyani; Preethi Kotturu</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571363574</td>
-                  <td class="paper-title">CardioVerify: Blockchain and Zero-Knowledge Proof Based Verification of AI-Assisted Cardiac Diagnosis</td>
-                  <td>Harshit Kushwaha</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571367577</td>
-                  <td class="paper-title">Non-Interactive Homomorphic Secret Sharing via Local-Modulus Projection</td>
-                  <td>Yanting Yu; Yan Zhu; Stephen Yau</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571367905</td>
-                  <td class="paper-title">GUARD-DP: Governed and Untrusted-Server Aggregate Release with Differential Privacy: A Lightweight Framework for Differentially Private Aggregate Queries</td>
-                  <td>Akasha Shafiq; Paolo Palmieri</td>
-                  <td>Full Regular</td>
-                </tr>
-                <tr class="accepted-paper-row">
-                  <td class="paper-id">1571368754</td>
-                  <td class="paper-title">Six-Layer Defense-in-Depth Against Prompt Injection in LLM-Augmented Enterprise Applications</td>
-                  <td>Komal Wagh</td>
-                  <td>Full Regular</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <p class="fs-5 mb-0">
-          For registration information, please refer to the
-          <a href="../ispa/author/aure.html">Registration Instructions</a>.
-        </p>
-      </div>
+</h3>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped table-hover accepted-list-table mb-0">
+            <thead><tr>
+              <th scope="col" class="id-col">Paper ID</th>
+              <th scope="col" class="title-col">Paper Title</th>
+              <th scope="col" class="author-col">Authors</th>
+              <th scope="col" class="type-col">Type</th>
+              <th scope="col" class="reg-col">Registration</th>
+              <th scope="col" class="pay-col">Payment</th>
+            </tr></thead>
+            <tbody>
+              <tr class="accepted-paper-row paper-struck" data-registration="unrecorded" data-payment="unrecorded">
+                <td class="paper-id">1571352994</td>
+                <td class="paper-title">CRISP-WSN: Conformally-Calibrated, Byzantine-Robust Federated Spiking Neural Networks for Adversary-Aware Intrusion Prevention in Wireless Sensor Networks</td>
+                <td>Muhammad Zulkifl Hasan; Zurina Mohd Hanapi; Zuriati Ahmad Zukarnain; Fahrul Hakim Huyop; Muhammad Daniel Hafiz Abdullah</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="confirmed" data-payment="confirmed">
+                <td class="paper-id">1571355665</td>
+                <td class="paper-title">CypHER: Dual-Gate Runtime Protection for PLC Controllers Under Compromised-Host Assumptions</td>
+                <td>Sheng Xu; Xiaoxin Wu; Xiaoyu Mi</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="unrecorded" data-payment="unrecorded">
+                <td class="paper-id">1571356790</td>
+                <td class="paper-title">RAVEN-IDS: Robust Network Intrusion Detection Under Zero-Day Attacks, Distribution Shift, and Adversarial Evasion</td>
+                <td>Sowgoto Raha Sunny</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="confirmed" data-payment="confirmed">
+                <td class="paper-id">1571359221</td>
+                <td class="paper-title">Do Encrypted-Traffic Classifiers Identify AI Assistants or Memorise Their Destinations?</td>
+                <td>Abderrazak Bachir Bouiadjra</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="confirmed" data-payment="confirmed">
+                <td class="paper-id">1571359235</td>
+                <td class="paper-title">Rethinking AI-Use Monitoring: Measuring Detection and Privacy Across Four Vantage Points</td>
+                <td>Abderrazak Bachir Bouiadjra</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="confirmed" data-payment="confirmed">
+                <td class="paper-id">1571359433</td>
+                <td class="paper-title">MSDP: Multi-Scale Dynamics Profiling for Sample-Level Backdoor Defense in EEG BCIs</td>
+                <td>Hanpeng Chen</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="unrecorded" data-payment="unrecorded">
+                <td class="paper-id">1571359549</td>
+                <td class="paper-title">Digital Twin-Gated Post-Quantum Decryption for Capture-Resilient UAVs</td>
+                <td>Peer Azmat Shah; Mohsin Iftikhar; Hassan Osman Ali, haseey</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="unrecorded" data-payment="unrecorded">
+                <td class="paper-id">1571359975</td>
+                <td class="paper-title">Frequency-Aware Confidence-Guided Vision Transformer for Source Camera Identification</td>
+                <td>Vishwas Rathi; Rahul Rawat; Kapil Rana</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="confirmed" data-payment="confirmed">
+                <td class="paper-id">1571360059</td>
+                <td class="paper-title">APRoT: A RISC-V Hardware Root of Trust Based on Analog PUF for Industrial IoT Sensors</td>
+                <td>Mengxin Wang; Qianhuo Wu; Xiaoxin Wu; Xu Tang; XinYue Chen; Changwei Wang; Xiaoyu Mi</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="unrecorded" data-payment="unrecorded">
+                <td class="paper-id">1571361169</td>
+                <td class="paper-title">Context-Aware Policy-as-Code: Risk-Proportional Enforcement for Cloud Infrastructure Governance</td>
+                <td>Manvitha Potluri</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="unrecorded" data-payment="unrecorded">
+                <td class="paper-id">1571361271</td>
+                <td class="paper-title">Detection and Mitigation of IoT Spoofing Using AI Agents and Blockchain</td>
+                <td>Stephen Yau; Mohit Bharat Badiyani; Preethi Kotturu</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="unrecorded" data-payment="unrecorded">
+                <td class="paper-id">1571363574</td>
+                <td class="paper-title">CardioVerify: Blockchain and Zero-Knowledge Proof Based Verification of AI-Assisted Cardiac Diagnosis</td>
+                <td>Harshit Kushwaha</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="unrecorded" data-payment="unrecorded">
+                <td class="paper-id">1571367577</td>
+                <td class="paper-title">Non-Interactive Homomorphic Secret Sharing via Local-Modulus Projection</td>
+                <td>Yanting Yu; Yan Zhu; Stephen Yau</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="confirmed" data-payment="confirmed">
+                <td class="paper-id">1571367905</td>
+                <td class="paper-title">GUARD-DP: Governed and Untrusted-Server Aggregate Release with Differential Privacy: A Lightweight Framework for Differentially Private Aggregate Queries</td>
+                <td>Akasha Shafiq; Paolo Palmieri</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+                <td class="status-value"><span class="status-pill is-confirmed" title="Confirmed in the registration statistics">&#10003; Confirmed</span></td>
+              </tr>
+              <tr class="accepted-paper-row" data-registration="unrecorded" data-payment="unrecorded">
+                <td class="paper-id">1571368754</td>
+                <td class="paper-title">Six-Layer Defense-in-Depth Against Prompt Injection in LLM-Augmented Enterprise Applications</td>
+                <td>Komal Wagh</td>
+                <td>Full Regular</td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+                <td class="status-value"><span class="status-empty" title="No confirmation recorded">&mdash;</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p class="fs-5 accepted-registration-link">For registration information, please refer to the <a href="../ispa/author/aure.html">Registration Instructions</a>.</p>
     </div>
   </section>
   
@@ -725,27 +677,37 @@
         crossorigin="anonymous"></script>
 <script>
 (function () {
+  'use strict';
   var search = document.getElementById('accepted-paper-search');
-  var count = document.getElementById('accepted-paper-count');
+  var regSelect = document.getElementById('accepted-registration-filter');
+  var paySelect = document.getElementById('accepted-payment-filter');
+
   var sections = Array.prototype.slice.call(document.querySelectorAll('.accepted-list-section'));
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.accepted-paper-row'));
-  if (!search || !count) return;
-  search.addEventListener('input', function () {
+  if (!search || !regSelect || !paySelect) return;
+  function refresh() {
     var query = search.value.trim().toLocaleLowerCase();
-    var visible = 0;
-    sections.forEach(function (section) {
+    var reg = regSelect.value;
+    var pay = paySelect.value;
+
+    sections.forEach(function(section) {
       var groupName = (section.getAttribute('data-group-name') || '').toLocaleLowerCase();
-      var inGroup = 0;
-      section.querySelectorAll('.accepted-paper-row').forEach(function (row) {
-        var show = !query || groupName.indexOf(query) !== -1 ||
-                   row.textContent.toLocaleLowerCase().indexOf(query) !== -1;
-        row.hidden = !show;
-        if (show) { ++visible; ++inGroup; }
+      var shownInGroup = 0;
+      Array.prototype.forEach.call(section.querySelectorAll('.accepted-paper-row'), function(row) {
+        var matchesText = !query || groupName.indexOf(query) !== -1 || row.textContent.toLocaleLowerCase().indexOf(query) !== -1;
+        var matchesReg = reg === 'all' || row.getAttribute('data-registration') === reg;
+        var matchesPay = pay === 'all' || row.getAttribute('data-payment') === pay;
+        var shown = matchesText && matchesReg && matchesPay;
+        row.hidden = !shown;
+        if (shown) { shownInGroup++; }
       });
-      section.hidden = inGroup === 0;
+      section.hidden = shownInGroup === 0;
     });
-    count.textContent = visible + ' papers displayed.';
-  });
+
+  }
+  search.addEventListener('input', refresh);
+  regSelect.addEventListener('change', refresh);
+  paySelect.addEventListener('change', refresh);
+  refresh();
 }());
 </script>
 </body>
