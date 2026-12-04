@@ -53,7 +53,7 @@ python3 scripts/build_github_pages.py
 
 `https://hyper-intelligence.org/ai-for-science/2026/` 是一个独立的子站，文件在 [docs/ai-for-science/2026](docs/ai-for-science/2026)，和 HITC 主站互不影响。
 
-它的源文件是一套 PHP 站点（原地址 `https://ieee-ai-for-science.org/2026/`）。GitHub Pages 不能运行 PHP，所以这个目录是由 [scripts/build_ai_for_science.py](scripts/build_ai_for_science.py) 从 PHP 源码压缩包生成的静态版本：
+它的源文件是一套 PHP 站点（原地址 `https://ieee-ai-for-science.org/2026/`）。GitHub Pages 不能运行 PHP，所以这个目录是由 [scripts/build_ai_for_science.py](scripts/build_ai_for_science.py) 从 PHP 源码压缩包（`.tar.gz` 或 `.zip`，也可以是解压后的文件夹）生成的静态版本：
 
 ```bash
 python3 scripts/build_ai_for_science.py /path/to/2026_xxxx.tar.gz

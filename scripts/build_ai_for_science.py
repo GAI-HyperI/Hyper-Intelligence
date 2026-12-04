@@ -14,6 +14,7 @@ static files, so this script
 Usage (from the repository root)::
 
     python3 scripts/build_ai_for_science.py /path/to/2026_xxxx.tar.gz
+    python3 scripts/build_ai_for_science.py /path/to/2026.zip
     python3 scripts/build_ai_for_science.py /path/to/extracted/2026
 
 Every run brings the output folder ``docs/ai-for-science/2026`` in line with the
@@ -39,6 +40,7 @@ import re
 import stat
 import sys
 import tarfile
+import zipfile
 from collections import Counter, defaultdict
 from html import escape, unescape
 from pathlib import Path
@@ -76,7 +78,7 @@ class BuildError(Exception):
 
 
 # --------------------------------------------------------------------------
-# Reading the source (a folder or a .tar.gz), without ever extracting to disk
+# Reading the source (a folder, .tar.gz or .zip), without ever extracting to disk
 # --------------------------------------------------------------------------
 
 
@@ -119,11 +121,34 @@ class TarSource:
         return self.tar.extractfile(self.members[rel]).read()
 
 
+class ZipSource:
+    def __init__(self, path: Path):
+        self.zip = zipfile.ZipFile(path)
+        infos = []
+        for info in self.zip.infolist():
+            is_link = (info.external_attr >> 16) & 0o170000 == 0o120000
+            if info.is_dir() or is_link or info.filename.startswith("__MACOSX/"):
+                continue  # __MACOSX holds Finder metadata, not site files
+            if not info.filename.isascii() and not info.flag_bits & 0x800:
+                raise BuildError(f"file name in an unknown encoding in the zip: {info.filename!r}")
+            infos.append(info)
+        tops = {i.filename.split("/", 1)[0] for i in infos}
+        strip = len(tops) == 1 and all("/" in i.filename for i in infos)
+        self.members = {}
+        for info in infos:
+            rel = info.filename.split("/", 1)[1] if strip else info.filename
+            self.members[check_rel(rel)] = info
+        self.files = sorted(self.members)
+
+    def read(self, rel: str) -> bytes:
+        return self.zip.read(self.members[rel])
+
+
 def open_source(path: Path):
     if path.is_dir():
         return DirSource(path)
     if path.is_file():
-        return TarSource(path)
+        return ZipSource(path) if zipfile.is_zipfile(path) else TarSource(path)
     raise BuildError(f"source not found: {path}")
 
 
@@ -1817,7 +1842,7 @@ def build(source_path: Path, out: Path, raw_dir: Path | None = None) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("source", type=Path, help="the site archive (.tar.gz) or its extracted folder")
+    parser.add_argument("source", type=Path, help="the site archive (.tar.gz or .zip) or its extracted folder")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help=f"output folder (default: {DEFAULT_OUT})")
     parser.add_argument("--raw-dir", type=Path, help="also write the rendered pages before link rewriting (for checking)")
     args = parser.parse_args()
